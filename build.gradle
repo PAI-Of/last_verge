@@ -1,5 +1,6 @@
 plugins {
 	id 'net.fabricmc.fabric-loom' version "${loom_version}"
+	id 'org.jetbrains.kotlin.jvm' version '2.5.0'
 	id 'maven-publish'
 }
 
@@ -29,6 +30,9 @@ dependencies {
 
 	// Fabric API. This is technically optional, but you probably want it anyway.
 	implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_api_version}"
+
+	// Fabric Language Kotlin
+	implementation "net.fabricmc:fabric-language-kotlin:${project.fabric_kotlin_version}"
 }
 
 processResources {
@@ -42,6 +46,10 @@ processResources {
 
 tasks.withType(JavaCompile).configureEach {
 	it.options.release = 25
+}
+
+kotlin {
+	jvmToolchain(25)
 }
 
 java {
@@ -61,6 +69,18 @@ jar {
 	from("LICENSE") {
 		rename { "${it}_$projectName"}
 	}
+}
+
+def mcModsDir = file("${System.getenv('APPDATA') ?: 'C:/Users/PAWAN YADAV/AppData/Roaming'}/.minecraft/mods")
+
+tasks.register('copyModToMinecraft', Copy) {
+	dependsOn tasks.named('jar')
+	from tasks.named('jar').flatMap { it.archiveFile }
+	into mcModsDir
+}
+
+tasks.named('build') {
+	finalizedBy tasks.named('copyModToMinecraft')
 }
 
 // configure the maven publication

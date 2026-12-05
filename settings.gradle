@@ -1,7 +1,7 @@
 pluginManagement {
 	repositories {
 		maven {
-			name = 'Fabric'
+			name = 'Last Verge'
 			url = 'https://maven.fabricmc.net/'
 		}
 		mavenCentral()
@@ -10,4 +10,4 @@ pluginManagement {
 }
 
 // Should match your modid
-rootProject.name = 'modid'
+rootProject.name = 'last-verge'

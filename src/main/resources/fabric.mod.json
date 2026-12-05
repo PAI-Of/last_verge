@@ -1,11 +1,11 @@
 {
 	"schemaVersion": 1,
-	"id": "modid",
+	"id": "last-verge",
 	"version": "${version}",
-	"name": "Example Mod",
-	"description": "This is an example description! Tell everyone what your mod is about!",
+	"name": "Last Verge",
+	"description": "A quality of life mod to make you survive easily.",
 	"authors": [
-		"Me!"
+		"https://github.com/PAI-Of"
 	],
 	"contact": {
 		"homepage": "https://fabricmc.net/",
@@ -16,10 +16,16 @@
 	"environment": "*",
 	"entrypoints": {
 		"main": [
-			"com.example.ExampleMod"
+			{
+				"value": "com.example.ExampleMod",
+				"adapter": "kotlin"
+			}
 		],
 		"client": [
-			"com.example.client.ExampleModClient"
+			{
+				"value": "com.example.client.ExampleModClient",
+				"adapter": "kotlin"
+			}
 		]
 	},
 	"mixins": [
@@ -30,9 +36,10 @@
 		}
 	],
 	"depends": {
-		"fabricloader": ">=0.20.1",
+		"fabricloader": ">=0.19.5",
 		"minecraft": "~26.3",
 		"java": ">=25",
-		"fabric-api": "*"
+		"fabric-api": "*",
+		"fabric-language-kotlin": "*"
 	}
 }

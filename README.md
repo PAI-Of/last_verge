@@ -1,9 +1,14 @@
-# Example Mod
+# Last Verge
 
-## Setup
+## Description
+The last verge is a quality of life mod which makes survival game much easier it is cheating maybe :(
 
-For setup instructions, please see the [Fabric Documentation page](https://docs.fabricmc.net/develop/getting-started/creating-a-project#setting-up) related to the IDE that you are using.
+1. Verge Chest: 
+    - When you die all your items goes inside a chest. 
+        - Keep Inventory: makes your item stay with you. 
+        - No Keep Inventory makes your item despawn.
+    - What about 'middle?', your chest stays there but your items never despawn.
 
-## License
-
-This template is available under the CC0 license. Feel free to learn from it and incorporate it in your own projects.
+2. Verge Boost:
+    - When you are at 6 health (3 hearts).
+    - You get Mining, Speed and Damage Boost! To escape from that tricky position!
