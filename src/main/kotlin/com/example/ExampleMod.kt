@@ -4,6 +4,9 @@ import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
 import org.slf4j.Logger
 import org.slf4j.LoggerFactory
+import net.fabricmc.fabric.api.networking.v1.*
+import net.minecraft.server.level.ServerPlayer
+import net.minecraft.network.chat.Component
 
 object ExampleMod : ModInitializer {
 	const val MOD_ID = "last-verge"
@@ -15,9 +18,11 @@ object ExampleMod : ModInitializer {
 	val LOGGER: Logger = LoggerFactory.getLogger(MOD_ID)
 
 	override fun onInitialize() {
-		// This code runs as soon as Minecraft is in a mod-load-ready state.
-		// However, some things (like resources) may still be uninitialized.
-		// Proceed with mild caution.
+		ServerPlayConnectionEvents.JOIN.register {
+			handler, sender, server ->
+			val player: ServerPlayer = handler.player
+			player.sendSystemMessage(Component.literal("Welcome to Last Verge!"))	
+		}
 
 		LOGGER.info("Hello Fabric world!")
 	}
