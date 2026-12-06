@@ -6,5 +6,3 @@
 - [x] Log where the player dies — proves you catch death and get the right spot before placing anything.
 - [x] Place a chest at the spot where the player dies — proves you can put a chest into the world cleanly before moving items into it.
 - [x] Move the player's items into that chest instead of dropping them on the ground — completes the death-chest mechanic without duplicating items.
-- [ ] Test weird cases (tight spots, lots of items, healing back up, rejoining) — catches edge-case bugs before gameplay is done.
-- [ ] Remove noisy debug logs, do a clean test run, and package for Hack Club — confirms the full mod works end-to-end for submission.
