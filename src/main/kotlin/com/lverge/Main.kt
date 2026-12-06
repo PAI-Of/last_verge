@@ -1,16 +1,31 @@
 package com.lverge
 
-import net.fabricmc.api.ModInitializer
+import java.util.UUID
 import net.minecraft.resources.Identifier
-import net.fabricmc.fabric.api.networking.v1.*
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.network.chat.Component
-import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
-import java.util.UUID
 import net.minecraft.world.effect.*
-
+import net.minecraft.core.BlockPos
+import net.fabricmc.api.ModInitializer
+import net.fabricmc.fabric.api.networking.v1.*
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
+import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
 
 private val already_told = mutableSetOf<UUID>()
+
+fun playerDeathListener() {
+	ServerLivingEntityEvents.AFTER_DEATH.register {
+		entity, damageSource ->
+		if (entity !is ServerPlayer) return@register
+		
+		val pos: BlockPos = entity.blockPosition()
+		val exactPos = entity.position()
+		val dimention = entity.level()
+		
+		// expecting it is a player
+	 	entity.sendSystemMessage(Component.literal("Player died at: $pos"))
+	}
+}
 
 fun lowHealthChecker(){
 	ServerTickEvents.END_SERVER_TICK.register { server ->
@@ -40,6 +55,7 @@ object Main : ModInitializer {
 			player.sendSystemMessage(Component.literal("Welcome to Last Verge!"))
 			val currentHp: Float = player.health
 			lowHealthChecker()
+			playerDeathListener()
 		}
 	}
 	fun id(path: String): Identifier {
