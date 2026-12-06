@@ -1,9 +1,7 @@
-package com.example
+package com.lverge
 
 import net.fabricmc.api.ModInitializer
 import net.minecraft.resources.Identifier
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
 import net.fabricmc.fabric.api.networking.v1.*
 import net.minecraft.server.level.ServerPlayer
 import net.minecraft.network.chat.Component
@@ -25,7 +23,7 @@ fun lowHealthChecker(){
 	}	
 }
 
-object ExampleMod : ModInitializer {
+object Main : ModInitializer {
 	const val MOD_ID = "last-verge"
 
 	override fun onInitialize() {
