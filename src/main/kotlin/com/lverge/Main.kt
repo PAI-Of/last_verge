@@ -1,6 +1,7 @@
 package com.lverge
 
 // java
+import com.lverge.network.TransferPayload
 import java.util.UUID
 
 // minecraft
@@ -95,6 +96,8 @@ object Main : ModInitializer {
 			player.sendSystemMessage(Component.literal("Welcome to Last Verge!"))
 			val currentHp: Float = player.health
 		}
+        // TransferPayload LastVergeServer.register()
+        
 		vergeBoost()
 		vergeSave()
 	}

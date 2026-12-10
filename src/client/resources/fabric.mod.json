@@ -1,0 +1,17 @@
+{
+  "schemaVersion": 1,
+  "id": "last-verge-client",
+  "version": "${version}",
+  "environment": "client",
+  "entrypoints": {
+    "client": [
+      {
+        "adapter": "kotlin",
+        "value": "com.lverge.client.LastVergeClient"
+      }
+    ]
+  },
+  "depends": {
+    "last-verge": "*"
+  }
+}

@@ -23,7 +23,7 @@
 		],
 		"client": [
 			{
-				"value": "com.example.client.ExampleModClient",
+				"value": "com.example.client.LastVergeClient",
 				"adapter": "kotlin"
 			}
 		]
