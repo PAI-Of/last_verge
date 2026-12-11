@@ -11,7 +11,7 @@ import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking
 import net.minecraft.client.KeyMapping
 import net.minecraft.resources.Identifier
-import org.lwjgl.sdl.SDLScancode
+import org.lwjgl.sdl.SDLKeycode
 
 object LastVergeClient : ClientModInitializer {
 	private lateinit var depositKey: KeyMapping
@@ -23,11 +23,11 @@ object LastVergeClient : ClientModInitializer {
         )
         
         depositKey = KeyMappingHelper.registerKeyMapping(
-        	KeyMapping("key.lverge.deposit", SDLScancode.SDL_SCANCODE_J, category)
+        	KeyMapping("key.lverge.deposit", SDLKeycode.SDLK_J, category)
         )
         
         extractKey = KeyMappingHelper.registerKeyMapping(
-        	KeyMapping("key.lverge.extract", SDLScancode.SDL_SCANCODE_K, category)
+        	KeyMapping("key.lverge.extract", SDLKeycode.SDLK_K, category)
         )
         
         ClientTickEvents.END_CLIENT_TICK.register { client ->

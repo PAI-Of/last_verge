@@ -20,20 +20,22 @@ import net.minecraft.world.level.block.state.properties.ChestType
 object LastVergeServer {
     private const val RAD = 5
     
-    // fun register() {
-    //     ServerPlayNetworking.registerGlobalReceiver(TransferPayload.TYPE) { payload, player ->
-    //         player.server.execute {
-    //             val containers = collectContainers(player)
-    //             if (containers.isEmpty()) return@execute
+    fun register() {
+        ServerPlayNetworking.registerGlobalReceiver(TransferPayload.TYPE) { payload, context ->
+            val player = context.player()
+            context.server().execute {
+                val containers = collectContainers(player)
+                if (containers.isEmpty()) return@execute
                 
-    //             when (payload.direction){
-    //                 DirectionConverstion.DEPOSIT -> depositPlayerToChests(player, containers)
-    //                 DirectionConverstion.EXTRACT -> pullChestsToPlayer(player, containers)
-    //         }
-    //     }
-    // }
-    
-    private fun collectContainers(player: ServerPlayer): List<Container> {
+                when (payload.direction){
+                    DirectionConverstion.DEPOSIT -> depositPlayerToChests(player, containers)
+                    DirectionConverstion.EXTRACT -> extractChestsToPlayer(player, containers)
+                }
+            }
+        }
+    }
+        
+    fun collectContainers(player: ServerPlayer): List<Container> {
         val dimension = player.level()
         val origin = player.blockPosition()
         val seen = mutableSetOf<BlockPos>()
@@ -60,16 +62,14 @@ object LastVergeServer {
                         seen.add(other)
                     }
 
-                    if (!container.isEmpty) {
-                        outcome.add(container)
-                    }
+                    outcome.add(container)
                 }
             }
         }
         return outcome
     }
     
-    private fun depositPlayerToChests(player: ServerPlayer, containers: List<Container>){
+    fun depositPlayerToChests(player: ServerPlayer, containers: List<Container>){
         val inventory = player.inventory
         
         for (slot in 0 until inventory.containerSize) {
@@ -129,7 +129,7 @@ object LastVergeServer {
         player.containerMenu.broadcastChanges()
     }
     
-    private fun pullChestsToPlayer(player: ServerPlayer, containers: List<Container>){
+    fun extractChestsToPlayer(player: ServerPlayer, containers: List<Container>){
         val inventory = player.inventory
         val playerItems = (0 until inventory.containerSize)
             .map { inventory.getItem(it) }
@@ -154,17 +154,31 @@ object LastVergeServer {
                     }
                     continue
                 }
+                // OLD: bug-dupe (kept for memory) it was funny XD
+                // var remaining = source.maxStackSize 
+                // while (remaining > 0 && !source.isEmpty){
+                //     val copy = source.copyWithCount(minOf(remaining, source.count))
+                    
+                //     if (!inventory.add(copy)) break 
+                    
+                //     val moved = copy.count
+                //     source.shrink(moved)
+                //     remaining -= moved
+                //     container.setChanged()
+                // }
                 
                 var remaining = source.maxStackSize 
                 while (remaining > 0 && !source.isEmpty){
                     val copy = source.copyWithCount(minOf(remaining, source.count))
+                    val toMove = copy.count
                     
                     if (!inventory.add(copy)) break 
                     
-                    val moved = copy.count
+                    val moved = toMove - copy.count
                     source.shrink(moved)
                     remaining -= moved
                     container.setChanged()
+                    if (moved <= 0) break
                 }
             }
         }

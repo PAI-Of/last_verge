@@ -16,8 +16,8 @@ data class TransferPayload(val direction: DirectionConverstion): CustomPacketPay
         val ID = Identifier.fromNamespaceAndPath("lverge", "transfer")
         val TYPE = CustomPacketPayload.Type<TransferPayload>(ID)
         val CODEC: StreamCodec<RegistryFriendlyByteBuf, TransferPayload> = 
-            CustomPacketPayload.codec(
-                { payload, buf -> buf.writeEnum(payload.direction) }, 
+            StreamCodec.of(
+                { buf, payload -> buf.writeEnum(payload.direction) }, 
                 { buf -> TransferPayload(buf.readEnum(DirectionConverstion::class.java))}
             )
     }

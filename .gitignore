@@ -4,7 +4,6 @@
 build/
 out/
 classes/
-
 # eclipse
 
 *.launch
@@ -38,3 +37,4 @@ hs_err_*.log
 replay_*.log
 *.hprof
 *.jfr
+.kotlin/

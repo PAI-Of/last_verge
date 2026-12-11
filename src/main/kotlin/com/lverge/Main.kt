@@ -15,11 +15,13 @@ import net.minecraft.world.level.block.Blocks
 import net.minecraft.world.level.block.ChestBlock
 import net.minecraft.world.level.block.entity.ChestBlockEntity
 import net.minecraft.world.level.block.state.properties.ChestType
+
 // fabric
 import net.fabricmc.api.ModInitializer
 import net.fabricmc.fabric.api.networking.v1.*
 import net.fabricmc.fabric.api.event.lifecycle.v1.ServerTickEvents
 import net.fabricmc.fabric.api.entity.event.v1.ServerLivingEntityEvents
+import net.fabricmc.fabric.api.networking.v1.PayloadTypeRegistry
 
 private val already_told = mutableSetOf<UUID>()
 
@@ -90,13 +92,19 @@ object Main : ModInitializer {
 	const val MOD_ID = "last-verge"
 
 	override fun onInitialize() {
+		PayloadTypeRegistry.serverboundPlay().register(
+			TransferPayload.TYPE, 
+			TransferPayload.CODEC
+		)
+		LastVergeServer.register()
+		
+		
 		ServerPlayConnectionEvents.JOIN.register {
 			handler, sender, server ->
 			val player: ServerPlayer = handler.player
 			player.sendSystemMessage(Component.literal("Welcome to Last Verge!"))
 			val currentHp: Float = player.health
 		}
-        // TransferPayload LastVergeServer.register()
         
 		vergeBoost()
 		vergeSave()
